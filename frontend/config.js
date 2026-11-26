@@ -3,4 +3,7 @@
    backend URL (which must support PyTorch CUDA S4 + Grad-CAM).
    Example: window.CXR_CONFIG = { API_BASE: 'https://api.example.com' };
 */
-window.CXR_CONFIG = { API_BASE: '' };
+
+window.CXR_CONFIG = {
+  API_BASE: "https://walks-expansys-pct-edition.trycloudflare.com"
+};

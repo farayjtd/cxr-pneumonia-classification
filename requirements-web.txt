@@ -1,0 +1,7 @@
+# Install CUDA-enabled torch + torchvision separately for your NVIDIA GPU.
+# Recommended Windows/Python 3.10 setup in README.md.
+fastapi>=0.110,<1
+uvicorn>=0.28,<1
+python-multipart>=0.0.9,<1
+numpy>=1.24,<3
+pillow>=10,<13

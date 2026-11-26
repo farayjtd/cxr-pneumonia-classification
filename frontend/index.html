@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f8fb" />
+  <meta name="description" content="CXR Pneumonia Comparison Demo — perbandingan skenario MobileNetV2 S1–S4, AHS, AMP, FP16 dan Grad-CAM." />
+  <title>CXR Pneumonia Comparison Demo</title>
+  <link rel="stylesheet" href="style.css?v=4" />
+  <script src="config.js"></script>
+  <script defer src="script.js?v=4"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="#beranda" aria-label="CXR Pneumonia Comparison Demo, kembali ke awal">
+        <span class="brand-mark" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 7.5 16.5 16.5M16.5 7.5 7.5 16.5" stroke="currentColor" stroke-width="1.4" opacity=".5"/></svg></span>
+        <span class="brand-text"><strong>CXR Pneumonia Comparison Demo</strong><small>MobileNetV2 · Ablation Study · Grad-CAM</small></span>
+      </a>
+      <span class="header-pill"><span class="pill-dot" aria-hidden="true"></span>PROTOTIPE PENELITIAN</span>
+    </header>
+
+    <main id="beranda">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">MODEL COMPARISON / S1 — S4</p>
+          <h1 id="hero-title">Satu citra, <span>empat skenario</span> optimasi.</h1>
+          <p class="hero-lead">Bandingkan prapemrosesan, prediksi Normal/Pneumonia, dan wilayah perhatian model menggunakan Grad-CAM. Alurnya mengikuti penelitian MobileNetV2 dengan AHS, AMP, dan konversi FP16.</p>
+        </div>
+        <div class="hero-stat" aria-label="Empat skenario model"><span>04</span><strong>SKENARIO</strong><small>S1 · S2 · S3 · S4</small></div>
+      </section>
+
+      <section class="workspace-grid" aria-label="Unggah citra dan informasi eksperimen">
+        <div class="panel upload-panel">
+          <header class="section-header">
+            <div><p class="eyebrow">01 / INPUT</p><h2>Unggah citra CXR</h2></div>
+            <span class="small-pill">JPG · PNG · WEBP</span>
+          </header>
+          <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Pilih citra X-ray untuk dianalisis">
+            <div id="empty-preview" class="empty-upload"><span class="upload-icon" aria-hidden="true">↑</span><strong>Tarik gambar ke sini</strong><p>atau klik untuk memilih gambar dari komputer</p><small>File maksimal 10 MB · tidak disimpan permanen</small></div>
+            <img id="image-preview" class="upload-preview" alt="Citra asli yang dipilih, ditampilkan dengan rasio utuh" hidden />
+          </div>
+          <div class="selection-line"><span id="file-name" class="filename">Belum ada file yang dipilih</span><button id="clear-button" class="text-button" type="button" hidden>Hapus gambar</button></div>
+          <button id="analyze-button" class="primary-button" type="button" disabled>Analisis empat skenario <span aria-hidden="true">↗</span></button>
+          <p id="status" class="status-line" role="status" aria-live="polite">Pilih satu citra untuk memulai analisis.</p>
+        </div>
+        <div class="panel overview-panel">
+          <header class="section-header overview-header">
+            <div><p class="eyebrow">PANDUAN UJI COBA</p><h2>Satu gambar, empat model</h2><p class="overview-intro">Keempat skenario membaca citra yang sama, dengan metode yang berbeda.</p></div>
+            <span class="overview-count" aria-label="Empat skenario">4×</span>
+          </header>
+          <div class="overview-matrix" aria-label="Perbedaan empat skenario">
+            <div class="overview-tile"><span class="overview-badge">S1</span><div><strong>Baseline</strong><small>Tanpa AHS · FP32</small></div></div>
+            <div class="overview-tile"><span class="overview-badge">S2</span><div><strong>Full Prep</strong><small>Dengan AHS · FP32</small></div></div>
+            <div class="overview-tile"><span class="overview-badge">S3</span><div><strong>AMP</strong><small>AHS · AMP saat pelatihan</small></div></div>
+            <div class="overview-tile"><span class="overview-badge">S4</span><div><strong>FP16</strong><small>AHS · model FP16</small></div></div>
+          </div>
+          <div class="quick-guide">
+            <h3>Cara mencoba demo</h3>
+            <div class="guide-steps" aria-label="Tiga langkah mencoba demo">
+              <div class="guide-step"><span>1</span><p>Pilih citra</p></div>
+              <span class="guide-chevron" aria-hidden="true">›</span>
+              <div class="guide-step"><span>2</span><p>Jalankan analisis</p></div>
+              <span class="guide-chevron" aria-hidden="true">›</span>
+              <div class="guide-step"><span>3</span><p>Bandingkan hasil</p></div>
+            </div>
+          </div>
+          <div class="sample-resource">
+            <div class="sample-resource-copy"><span class="resource-label">BELUM PUNYA GAMBAR CXR?</span><strong>Gunakan citra contoh untuk uji coba</strong><p>Buka folder Google Drive dan pilih gambar yang ingin digunakan.</p></div>
+            <a class="sample-button" href="https://drive.google.com/drive/folders/1a3rs0Szh0NWs5oHgacfT7zNQ8zAuRW6x?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Buka folder contoh citra di Google Drive, tab baru">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+              Unduh contoh citra
+              <span aria-hidden="true">↗</span>
+            </a>
+            <small>Folder dibuka di tab baru. Unduh file melalui Google Drive.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel pipeline-panel" aria-labelledby="pipeline-title">
+        <header class="section-header pipeline-header">
+          <div><p class="eyebrow">02 / PIPELINE VISUAL</p><h2 id="pipeline-title">Alur analisis dan percabangan</h2><p class="section-subtitle">Hasil ditampilkan bertahap: citra asli → resize → AHS → prediksi dan Grad-CAM per skenario.</p></div>
+          <span class="small-pill" id="pipeline-status">Menunggu citra</span>
+        </header>
+
+        <div class="input-stages">
+          <figure class="stage-card">
+            <figcaption><span class="step-label">01</span><div><strong>Input asli (RGB)</strong><small>Rasio citra dipertahankan pada pratinjau</small></div></figcaption>
+            <div class="stage-image-box stage-original"><img id="pipeline-original" alt="Citra asli RGB" hidden /><span id="original-empty" class="stage-empty">Unggah citra untuk pratinjau asli</span></div>
+            <p class="stage-hint" id="original-dimensions">Resolusi asli: —</p>
+          </figure>
+          <div class="stage-arrow" aria-hidden="true"><span>→</span></div>
+          <figure class="stage-card">
+            <figcaption><span class="step-label">02</span><div><strong>Resize 224 × 224</strong><small>Tahap bersama seluruh skenario</small></div></figcaption>
+            <div class="stage-image-box"><img id="pipeline-resized" alt="Citra hasil resize menjadi 224 kali 224 piksel" hidden /><span id="resized-empty" class="stage-empty">Menunggu proses resize</span></div>
+            <p class="stage-hint">Ukuran diubah sesuai eksperimen, tanpa menjaga rasio aspek asli.</p>
+          </figure>
+        </div>
+
+        <div class="fork-heading"><span class="fork-line" aria-hidden="true"></span><span><strong>03 / Percabangan prapemrosesan</strong><small>Dua jalur input untuk empat skenario</small></span><span class="fork-line" aria-hidden="true"></span></div>
+        <div class="branch-grid">
+          <article class="branch-card branch-basic">
+            <div class="branch-top"><span class="branch-label">JALUR A · S1</span><strong>Tanpa AHS</strong></div>
+            <div class="branch-content"><div class="stage-image-box branch-image"><img id="branch-s1" alt="Citra resize tanpa AHS untuk S1" hidden /><span id="branch-s1-empty" class="stage-empty">Hasil resize dipakai langsung</span></div><div class="branch-flow"><span class="flow-chip">Resize</span><span class="chip-arrow" aria-hidden="true">→</span><span class="flow-chip">Normalisasi ImageNet</span><span class="chip-arrow" aria-hidden="true">→</span><span class="flow-chip emphasized">S1 FP32</span></div></div>
+            <p class="branch-note">Citra setelah resize menjadi masukan S1.</p>
+          </article>
+          <article class="branch-card branch-ahs">
+            <div class="branch-top"><span class="branch-label">JALUR B · S2–S4</span><strong>Dengan AHS</strong></div>
+            <div class="branch-content"><div class="stage-image-box branch-image"><img id="branch-ahs" alt="Citra hasil Adaptive Histogram Standardization untuk S2 S3 S4" hidden /><span id="branch-ahs-empty" class="stage-empty">Menunggu proses AHS</span></div><div class="branch-flow"><span class="flow-chip">Resize</span><span class="chip-arrow" aria-hidden="true">→</span><span class="flow-chip emphasized">AHS</span><span class="chip-arrow" aria-hidden="true">→</span><span class="flow-chip">Normalisasi ImageNet</span></div></div>
+            <p class="branch-note">AHS menyesuaikan distribusi intensitas citra untuk S2–S4.</p>
+          </article>
+        </div>
+
+        <div class="model-heading"><span class="down-arrow" aria-hidden="true">↓</span><strong>04 / Model berdasarkan skenario</strong></div>
+        <div class="model-steps" aria-label="Perbedaan optimasi model">
+          <div class="model-step"><span>S1</span><strong>Baseline</strong><small>FP32 · tanpa AHS</small></div>
+          <div class="model-step"><span>S2</span><strong>Full Prep</strong><small>AHS · FP32</small></div>
+          <div class="model-step"><span>S3</span><strong>AMP</strong><small>AHS · AMP saat pelatihan, bobot FP32</small></div>
+          <div class="model-step"><span>S4</span><strong>FP16</strong><small>AHS · AMP saat pelatihan → konversi FP16</small></div>
+        </div>
+        <div class="pipeline-end"><span aria-hidden="true">↓</span><strong>05 / Prediksi Normal–Pneumonia + visualisasi Grad-CAM</strong><small>Grad-CAM menunjukkan aktivasi terhadap skor kelas Pneumonia pada setiap skenario.</small></div>
+      </section>
+
+      <section class="results-section" aria-labelledby="results-title">
+        <header class="section-header results-header"><div><p class="eyebrow">03 / OUTPUT</p><h2 id="results-title">Perbandingan prediksi dan Grad-CAM</h2><p class="section-subtitle">Keempat Grad-CAM tampil <strong>utuh tanpa dipotong</strong>, satu per satu. Bandingkan hasil prediksi dan skor kelas terpilih dari setiap model. Skor bukan kepastian diagnosis.</p></div><span class="small-pill" id="results-label">Menunggu analisis</span></header>
+        <div class="results-grid">
+          <article class="result-card" data-scenario="S1"><div class="result-top"><span class="scenario-index">S1</span><span class="precision-tag">FP32</span></div><h3>Baseline</h3><p class="scenario-desc">Resize + normalisasi ImageNet</p><figure class="result-figure"><figcaption>Grad-CAM · logit Pneumonia</figcaption><div class="result-image"><span class="placeholder-message">Menunggu giliran analisis</span></div></figure><details class="input-details"><summary>Lihat input model tanpa overlay</summary><div class="model-image-slot"></div></details><div class="prediction-panel">
+                <div class="prediction-heading"><span>Prediksi model</span><strong class="prediction-value" data-result="prediction">—</strong></div>
+                <div class="prediction-confidence"><span>Keyakinan model</span><strong data-result="confidence-score">—</strong></div>
+              </div></article>
+          <article class="result-card" data-scenario="S2"><div class="result-top"><span class="scenario-index">S2</span><span class="precision-tag">FP32</span></div><h3>Full Preprocessing</h3><p class="scenario-desc">AHS + normalisasi ImageNet</p><figure class="result-figure"><figcaption>Grad-CAM · logit Pneumonia</figcaption><div class="result-image"><span class="placeholder-message">Menunggu giliran analisis</span></div></figure><details class="input-details"><summary>Lihat input model tanpa overlay</summary><div class="model-image-slot"></div></details><div class="prediction-panel">
+                <div class="prediction-heading"><span>Prediksi model</span><strong class="prediction-value" data-result="prediction">—</strong></div>
+                <div class="prediction-confidence"><span>Keyakinan model</span><strong data-result="confidence-score">—</strong></div>
+              </div></article>
+          <article class="result-card" data-scenario="S3"><div class="result-top"><span class="scenario-index">S3</span><span class="precision-tag">FP32</span></div><h3>AMP</h3><p class="scenario-desc">AHS + AMP saat pelatihan</p><figure class="result-figure"><figcaption>Grad-CAM · logit Pneumonia</figcaption><div class="result-image"><span class="placeholder-message">Menunggu giliran analisis</span></div></figure><details class="input-details"><summary>Lihat input model tanpa overlay</summary><div class="model-image-slot"></div></details><div class="prediction-panel">
+                <div class="prediction-heading"><span>Prediksi model</span><strong class="prediction-value" data-result="prediction">—</strong></div>
+                <div class="prediction-confidence"><span>Keyakinan model</span><strong data-result="confidence-score">—</strong></div>
+              </div></article>
+          <article class="result-card" data-scenario="S4"><div class="result-top"><span class="scenario-index">S4</span><span class="precision-tag">FP16</span></div><h3>FP16 Conversion</h3><p class="scenario-desc">AMP saat pelatihan → konversi FP16 setelahnya</p><figure class="result-figure"><figcaption>Grad-CAM · logit Pneumonia</figcaption><div class="result-image"><span class="placeholder-message">Menunggu giliran analisis</span></div></figure><details class="input-details"><summary>Lihat input model tanpa overlay</summary><div class="model-image-slot"></div></details><div class="prediction-panel">
+                <div class="prediction-heading"><span>Prediksi model</span><strong class="prediction-value" data-result="prediction">—</strong></div>
+                <div class="prediction-confidence"><span>Keyakinan model</span><strong data-result="confidence-score">—</strong></div>
+              </div></article>
+        </div>
+        <p class="score-footnote">Keyakinan model adalah skor untuk kelas yang diprediksi, bukan ukuran kepastian diagnosis medis.</p>
+      </section>
+
+      <aside class="disclaimer"><strong>Informasi penting</strong><p>Hasil dan peta Grad-CAM digunakan untuk demonstrasi penelitian, bukan penentuan diagnosis atau lokasi kelainan secara klinis. Jangan unggah berkas yang mengandung identitas pasien.</p></aside>
+    </main>
+    <footer>CXR Pneumonia Comparison Demo <span aria-hidden="true">·</span> MobileNetV2 S1–S4 <span aria-hidden="true">·</span> Academic Research Prototype</footer>
+  </div>
+</body>
+</html>

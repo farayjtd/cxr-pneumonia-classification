@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.log
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+outputs/
+.DS_Store
+# Never commit checkpoint copies or patient images
+backend/models/**/*.pth
+backend/models/**/*.pt
+backend/models/**/*.onnx
+backend/models/**/*.ckpt
+*.zip

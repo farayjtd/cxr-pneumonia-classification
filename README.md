@@ -1,133 +1,117 @@
+<div align="center">
+
 # CXR Pneumonia Comparison Demo
 
-Demo akademik empat skenario klasifikasi Normal/Pneumonia menggunakan MobileNetV2, AHS, AMP, konversi FP16 pascapelatihan, dan Grad-CAM.
-**Bukan alat diagnosis klinis.** Gunakan hanya gambar uji yang layak dan tidak memuat identitas pasien.
+**One X-ray. Four MobileNetV2 scenarios. Clear visual comparisons.**
 
-## Isi paket
+A Windows application for comparing Normal/Pneumonia predictions and Grad-CAM visualizations across four MobileNetV2 scenarios.
 
-- `frontend/`: HTML, CSS, JavaScript, diagram alur bercabang, pratinjau gambar utuh, dan kartu hasil.
-- `backend/`: FastAPI, MobileNetV2, prapemrosesan, checkpoint loader, Grad-CAM.
-- `backend/models/`: empat folder kosong untuk **salinan** `.pth` (sengaja tidak disertakan dalam ZIP).
-- `scripts/`: skrip audit/prediksi/Grad-CAM dari fase sebelumnya; bisa digunakan lagi.
-- `tests/`: tes audit modul dasar.
+![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-126782?style=flat-square)
+![NVIDIA CUDA](https://img.shields.io/badge/Acceleration-NVIDIA%20CUDA-126782?style=flat-square)
+![MobileNetV2](https://img.shields.io/badge/Model-MobileNetV2-126782?style=flat-square)
+![Grad-CAM](https://img.shields.io/badge/Explainability-Grad--CAM-126782?style=flat-square)
 
-## Cara paling cepat melanjutkan dari proyek lama (direkomendasikan)
+### [⬇️ Download Windows Installer](https://github.com/farayjtd/cxr-pneumonia-classification/releases/latest)
 
-1. Ekstrak ZIP sehingga muncul `D:\Web Demo\cxr-pneumonia-comparison-demo\`.
-2. **COPY** seluruh empat subfolder model dari `D:\Web Demo\cxr-comparison-fase1\backend\models` ke `backend\models` pada folder baru. Jangan pindahkan atau menghapus salinan lama.
-3. Hentikan Uvicorn proyek lama jika masih hidup (`Ctrl+C`).
-4. Klik dua kali **`run_local.bat`** pada folder proyek baru. Skrip akan memakai `.venv` lama yang sudah terbukti mendukung CUDA bila `.venv` baru belum ada, **tanpa mengubah file proyek lama maupun notebook Jupyter**.
-5. Buka **http://127.0.0.1:8000/demo/**.
+**Install once · Run locally · No internet required for analysis**
 
-Anda **tidak harus mengunduh ulang PyTorch 2 GB** jika virtual environment proyek web sebelumnya masih tersedia. Skrip hanya memakai interpreter Python-nya, sementara kode dan bobot diambil dari proyek baru.
+<sub>The download link will work after the first GitHub Release is published.</sub>
 
-## 1. Setup Windows alternatif (environment baru, CMD, bukan PowerShell)
+</div>
 
-Buka CMD dan masuk ke folder baru (jangan jalankan dari folder proyek lama):
+![CXR Pneumonia Comparison Demo — main screen](docs/images/aplikasi-utama.jpg)
 
-```bat
-cd /d "D:\Web Demo\cxr-pneumonia-comparison-demo"
-python -m venv .venv
-.venv\Scripts\activate.bat
-python -m pip install --upgrade pip
-```
+---
 
-Untuk GPU RTX 3050 dan environment Python 3.10 yang telah diuji sebelumnya, instal PyTorch CUDA:
+## At a glance
 
-```bat
-python -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu130
-python -m pip install -r requirements-web.txt
-```
+- **4 scenarios, 1 input:** view results from S1, S2, S3, and S4 side by side.
+- **Normal / Pneumonia:** a prediction label and model score for each scenario.
+- **Grad-CAM:** visualize the image regions contributing to the Pneumonia logit.
+- **Visual preprocessing:** compare the original image, Resize, and AHS stages.
+- **Built-in examples:** choose from Normal and Pneumonia image samples; you can also select or drag in your own CXR image.
+- **GPU inference:** optimized for compatible NVIDIA CUDA hardware, including an FP16 model in S4.
+- **Offline use:** model inference runs on the computer after installation.
 
-Jika sudah punya environment CUDA dari proyek lama, **boleh salin hanya bobot** dan buat `.venv` baru sesuai langkah di atas; jangan salin keseluruhan virtual environment yang mungkin memiliki path absolut.
+## Application preview
 
-Cek GPU:
+<table>
+  <tr>
+    <td width="50%"><strong>Choose an image</strong><br/><img src="docs/images/pilih-contoh.jpg" alt="Normal/Pneumonia sample picker" /></td>
+    <td width="50%"><strong>Normal result</strong><br/><img src="docs/images/hasil-normal.jpg" alt="Four MobileNetV2 predictions for a Normal X-ray" /></td>
+  </tr>
+</table>
 
-```bat
-python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
-```
+**Pneumonia example — four Grad-CAM comparisons**
 
-`True` diperlukan agar S4 FP16 berjalan sesuai implementasi GPU. CPU-only tidak didukung untuk model S4 dalam demo ini.
+![Pneumonia predictions and Grad-CAM](docs/images/hasil-pneumonia-gradcam.jpg)
 
-## 2. Salin empat checkpoint demo (tidak menyentuh aslinya)
+*Screenshots are from a working Windows build. Prediction scores depend on the image and model checkpoint; they are not clinical probabilities.*
 
-Dari proyek web lama **atau** folder hasil penelitian, COPY (jangan MOVE) file:
+## Video showcase
 
-```text
-backend/models/
-  s1_baseline/best_model.pth
-  s2_full_prep/best_model.pth
-  s3_amp/best_model.pth
-  s4_quantized/best_model_fp16.pth
-```
+🎬 **Coming soon.** The edited demo video will be added directly to this README. For now, see the application screenshots above.
 
-Contoh sumber dari proyek web lama:
+## Compare the four scenarios
 
-```text
-D:\Web Demo\cxr-comparison-fase1\backend\models\
-```
+| Scenario | Method | Model precision used for inference |
+| :--- | :--- | :--- |
+| **S1 — Baseline** | Resize 224 × 224 + ImageNet normalization | FP32 |
+| **S2 — Full Preprocessing** | Resize + AHS + ImageNet normalization; augmentation during training | FP32 |
+| **S3 — AMP** | S2 preprocessing with AMP during training | FP32 checkpoint |
+| **S4 — FP16 Conversion** | Separately AMP-trained model with post-training FP16 conversion | FP16 on compatible NVIDIA CUDA |
 
-Seluruh inferensi membaca file dari folder proyek **baru**, tidak akan menulis ke checkpoint lama ataupun notebook `D:\Jupyter`.
+AHS stands for *Adaptive Histogram Stretching*. Training-time augmentation is **not** applied randomly to uploaded images during inference. Grad-CAM is computed for the Pneumonia logit.
 
-## 3. Jalankan website lokal
+## Get started
 
-Dari direktori proyek baru, dengan `(.venv)` aktif:
+1. Go to **[Releases](https://github.com/farayjtd/cxr-pneumonia-classification/releases)** and download `CXR_Pneumonia_Comparison_Demo_Setup.exe` from the latest release.
+2. Install and open **CXR Pneumonia Comparison Demo** from the Windows Start Menu or desktop shortcut.
+3. Click the image area to open the Normal/Pneumonia sample gallery, or drag in your own image (`.jpg`, `.png`, `.webp`, max. 10 MB).
+4. Click **Analisis empat skenario**.
+5. Compare the predictions, scores, and Grad-CAM maps for S1–S4.
 
-```bat
-python -m uvicorn backend.local_server:app --reload
-```
+For full instructions, see **[Installation](docs/INSTALLATION.md)** and **[User Guide](docs/USER_GUIDE.md)**.
 
-Buka:
+## Requirements
 
-- **Website:** http://127.0.0.1:8000/demo/
-- **API docs:** http://127.0.0.1:8000/docs
-- **Health:** http://127.0.0.1:8000/api/health
+| Component | Requirement |
+| :--- | :--- |
+| OS | Windows 10/11, 64-bit |
+| GPU | Compatible NVIDIA GPU with CUDA support |
+| GPU driver | NVIDIA driver compatible with the packaged PyTorch CUDA runtime |
+| Memory | Sufficient RAM and VRAM for local model inference; 4 GB VRAM tested on an RTX 3050 Laptop GPU |
+| UI runtime | Microsoft Edge WebView2 Runtime on Windows |
+| Internet | Not needed for image analysis after installation |
 
-**Jangan buka frontend/index.html melalui `file://`** untuk inferensi lokal.
-Jika port 8000 dipakai oleh proyek sebelumnya, hentikan server lama (`Ctrl+C`) atau gunakan `--port 8001` dan buka URL dengan port yang sama.
+**Tested environment:** Windows with NVIDIA GeForce RTX 3050 Laptop GPU; four predictions and Grad-CAM verified on Normal and Pneumonia samples. Other NVIDIA cards depend on CUDA/driver compatibility and should be tested individually.
 
-## 4. Alur yang ditampilkan
+## Project structure
 
 ```text
-Gambar CXR asli (RGB)
-         │
-         ▼
-Resize 224 × 224 (sesuai penelitian, tanpa preserve aspect ratio)
-         │
-         ├── S1: Tanpa AHS ── Normalisasi ImageNet ── S1 FP32 ────────┐
-         │                                                              │
-         └── S2–S4: AHS ── Normalisasi ImageNet ──┬─ S2 FP32 ────────────┤
-                                                ├─ S3 dilatih AMP/FP32 ┤
-                                                └─ S4 dilatih AMP →   ┤
-                                                   konversi FP16       │
-                                                                       ▼
-                                                         Prediksi + Grad-CAM
+├── backend/          # FastAPI inference, preprocessing, MobileNetV2, Grad-CAM
+├── desktop/          # Windows launcher, sample gallery, PyInstaller, Inno Setup
+├── frontend/         # HTML/CSS/JavaScript UI reused in the desktop app
+├── scripts/          # Utilities for local tests and inspection
+├── tests/            # Backend tests
+├── docs/
+│   ├── images/       # Real application screenshots
+│   ├── INSTALLATION.md
+│   ├── USER_GUIDE.md
+│   ├── BUILD.md
+│   └── RELEASE_GUIDE.md
+└── README.md
 ```
 
-**Augmentasi hanya pada proses pelatihan S2–S4, bukan pada upload/inferensi**. Pipeline menampilkan ini secara eksplisit agar tidak keliru menafsirkan urutan eksperimen.
+**Source repository ≠ installer.** The source code does not include the private/research model checkpoints. A released installer packages the model copies required by the application. The `dist/`, `build/`, `releases/`, environment folders, and standalone `.pth` files are intentionally excluded from Git history.
 
-- Input asli ditampilkan utuh dengan rasio aslinya.
-- Resize (224×224) dan AHS ditampilkan **sebelum** hasil Grad-CAM.
-- Semua gambar hasil model dan overlay Grad-CAM ditampilkan utuh, tanpa `object-fit: cover`.
-- Grad-CAM menunjukkan aktivasi **logit Pneumonia**, bukan lokasi diagnosis klinis.
-- Probabilitas model dapat berbeda pada gambar yang berbeda; bukan angka akurasi uji skripsi.
+## Documentation
 
-## 5. Struktur dan deployment Vercel
+- [How to install](docs/INSTALLATION.md)
+- [How to use](docs/USER_GUIDE.md)
+- [Build from source](docs/BUILD.md)
+- [Publish a new release](docs/RELEASE_GUIDE.md)
 
-Frontend dapat di-host statis di Vercel: **Root Directory = `frontend`** pada repository Git. Berkas `frontend/config.js` secara default menggunakan URL API asal yang sama (`API_BASE: ''`) untuk demo lokal; pada Vercel, isi `API_BASE` dengan URL HTTPS backend FastAPI yang benar.
+## Research and safety notice
 
-Backend **tidak bisa menjalankan S4 FP16 di CPU-only sesuai desain ini**. Sebelum membuat demo publik, pilih host Python yang mendukung CUDA dan memori memadai, lalu uji kembali performanya. Empat model dibaca **bergantian** untuk menghemat VRAM. Atur CORS di lingkungan backend, misalnya:
-
-```bat
-set CXR_ALLOWED_ORIGINS=https://nama-project.vercel.app
-```
-
-Jangan menganggap speedup penelitian pada RTX 3050 otomatis berlaku pada server lain. Jangan mengunggah file `.pth` ke folder frontend maupun commit checkpoint/unggahan beridentitas pasien ke repo publik.
-
-## 6. Pengujian
-
-```bat
-python -m pytest tests -q
-```
-
-Uji unggah Normal dan Pneumonia, gambar rusak, file >10 MB, gambar sangat besar, dan hasil pratinjau Original / Resize / AHS / Grad-CAM. Validasi kesetaraan numerik dengan notebook **belum dikerjakan** karena proyek penelitian utama sengaja tidak disentuh.
+This application is an **educational/research demonstration**, not a medical device or a diagnostic service. Predictions and Grad-CAM maps must not be used to diagnose pneumonia or determine clinical treatment. Use only de-identified images and images you have permission to process or distribute.

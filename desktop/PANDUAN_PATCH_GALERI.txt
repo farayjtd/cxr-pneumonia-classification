@@ -1,0 +1,76 @@
+CXR PNEUMONIA COMPARISON DEMO - PATCH POP-UP CONTOH CITRA (VERSI DESKTOP)
+============================================================================
+
+Perubahan antarmuka desktop:
+- Panel GPU/CUDA di bagian kanan dihapus.
+- Tombol "Buka contoh gambar" atau klik area pilih gambar membuka pop-up.
+- Pop-up punya tab Normal dan Pneumonia; klik gambar untuk langsung memilih.
+- Ada tombol "Pilih dari komputer", drag-and-drop berkas, dan Ctrl+O.
+- Contoh gambar disediakan secara lokal agar bisa dipakai tanpa internet.
+- Kalimat "utuh tanpa dipotong", teks "Aplikasi Penelitian Offline",
+  label header prototipe, dan paragraf formal di bagian atas dihilangkan.
+- Website Vercel: frontend/ TIDAK BERUBAH.
+
+PENTING: BERKAS CONTOH PADA INSTALLER
+------------------------------------
+Skrip build otomatis membaca gambar dari:
+  D:\Jupyter\Dataset\Testing\normal\
+  D:\Jupyter\Dataset\Testing\pneumonia\
+
+Prioritas contoh pertama:
+  normal\normal-7688.jpg
+  pneumonia\pneumonia-5105.jpg
+
+Jika ada, diikuti maksimal tiga contoh lainnya per kelas (total 4/kelas).
+Gambar sumber hanya DIBACA, lalu disimpan ulang sebagai PNG di:
+  dist\CXR Pneumonia Comparison Demo\samples\normal\
+  dist\CXR Pneumonia Comparison Demo\samples\pneumonia\
+
+Tidak ada gambar yang dipindahkan atau diubah di D:\Jupyter.
+PNG contoh hasil build tidak berisi metadata EXIF. Tetapi pastikan contoh
+tersebut memang boleh didistribusikan dan tidak menampilkan identitas pasien
+sebelum installer diberikan kepada orang lain.
+
+Jika folder dataset berada di lokasi berbeda, pada CMD sebelum build:
+  set "CXR_SAMPLE_SOURCE=D:\lokasi\Dataset\Testing"
+
+LANGKAH 1 - PASANG PATCH
+-----------------------
+1. Tutup aplikasi desktop yang sedang berjalan.
+2. Ekstrak ZIP ke D:\Projects\cxr-pneumonia-comparison-demo\
+3. Pilih Replace untuk berkas di folder desktop\.
+   Frontend, backend, checkpoint .pth, dan folder penelitian tidak ditimpa.
+
+LANGKAH 2 - BUILD EXE UNTUK UJI COBA
+-----------------------------------
+Buka terminal CMD VS Code di root proyek, jalankan:
+
+  desktop\rebuild_test_only.bat
+
+Skrip membangun .exe ulang dengan konfigurasi PyInstaller/NMS yang SUDAH
+berhasil, menyalin salinan .pth dan membuat gambar contoh lokal.
+Bila "Preflight PASSED", buka (BUKAN shortcut Start Menu lama):
+
+  dist\CXR Pneumonia Comparison Demo\CXR Pneumonia Comparison Demo.exe
+
+Uji: pop-up Normal/Pneumonia, pilih contoh langsung, pilih gambar sendiri,
+drag-and-drop, dan analisis Normal/Pneumonia keempat skenario + Grad-CAM.
+
+LANGKAH 3 - BUAT INSTALLER BARU DARI DIST YANG SUDAH DIUJI
+---------------------------------------------------------
+Setelah aplikasi dist bekerja, jalankan:
+
+  desktop\build_installer_from_dist.bat
+
+Hasil:
+  releases\CXR_Pneumonia_Comparison_Demo_Setup.exe
+
+Jalankan Setup.exe terbaru untuk memperbarui aplikasi dari Start Menu.
+Jangan upload dist/, releases/, models/*.pth, atau citra pasien ke GitHub.
+
+CATATAN
+-------
+- Kode web untuk Vercel tetap sama; ini patch khusus desktop.
+- Model S1-S3 tetap FP32, S4 tetap FP16 CUDA dan tidak diubah.
+- Program .exe/installer harus dibangun di Windows dengan environment CUDA
+  yang sudah terbukti bekerja. ZIP ini bukan Setup.exe final.

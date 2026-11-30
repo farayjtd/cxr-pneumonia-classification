@@ -41,13 +41,13 @@ Pilih satu gambar chest X-ray, jalankan analisis, lalu lihat bagaimana **S1, S2,
 ## 🎬 Video Demo
 
 <div align="center">
-  <a href="docs/video/CXR_Pneumonia_Comparison_Demo_Showcase.mp4">
-    <img src="docs/images/video-preview.jpg" width="920" alt="Cuplikan video showcase CXR Pneumonia Comparison Demo; klik untuk menonton video MP4" />
+  <a href="https://youtu.be/S8AG6DbwZ3o">
+    <img src="docs/images/video-preview.jpg" width="920" alt="Tonton video showcase CXR Pneumonia Comparison Demo di YouTube" />
   </a>
-  <p><strong>▶ <a href="docs/video/CXR_Pneumonia_Comparison_Demo_Showcase.mp4">Tonton Video Showcase (MP4)</a></strong></p>
+  <p><strong>▶️ <a href="https://youtu.be/S8AG6DbwZ3o">Tonton Video Showcase di YouTube</a></strong></p>
 </div>
 
-Video memperlihatkan pemilihan citra, prapemrosesan, prediksi empat skenario, dan perbandingan Grad-CAM menggunakan rekaman aplikasi. Klik gambar atau tautan di atas untuk membuka file video.
+Lihat alur aplikasi mulai dari memilih citra X-ray, prapemrosesan, hingga membandingkan prediksi **S1–S4** dan visualisasi **Grad-CAM**. Video menggunakan rekaman aplikasi desktop asli.
 
 ## 📸 Application Preview
 
@@ -119,8 +119,7 @@ cxr-pneumonia-classification/
 ├── scripts/                # Utilitas pemeriksaan dan pengujian
 ├── tests/                  # Pengujian backend
 ├── docs/
-│   ├── images/             # Screenshot aplikasi dan cuplikan video
-│   ├── video/              # Video showcase MP4
+│   ├── images/             # Screenshot aplikasi dan thumbnail video
 │   ├── INSTALLATION.md
 │   ├── USER_GUIDE.md
 │   ├── BUILD.md

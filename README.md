@@ -2,100 +2,125 @@
 
 # CXR Pneumonia Comparison Demo
 
-**One X-ray. Four MobileNetV2 scenarios. Clear visual comparisons.**
+**Satu citra X-ray. Empat skenario MobileNetV2. Satu tampilan perbandingan.**
 
-A Windows application for comparing Normal/Pneumonia predictions and Grad-CAM visualizations across four MobileNetV2 scenarios.
+Aplikasi Windows untuk mengeksplorasi hasil klasifikasi **Normal / Pneumonia**, membandingkan empat skenario pemrosesan model, dan melihat visualisasi **Grad-CAM** secara langsung.
 
-![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-126782?style=flat-square)
-![NVIDIA CUDA](https://img.shields.io/badge/Acceleration-NVIDIA%20CUDA-126782?style=flat-square)
-![MobileNetV2](https://img.shields.io/badge/Model-MobileNetV2-126782?style=flat-square)
-![Grad-CAM](https://img.shields.io/badge/Explainability-Grad--CAM-126782?style=flat-square)
+<p>
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0E7490?style=for-the-badge" />
+  <img alt="NVIDIA CUDA" src="https://img.shields.io/badge/NVIDIA-CUDA-0E7490?style=for-the-badge" />
+  <img alt="MobileNetV2" src="https://img.shields.io/badge/Model-MobileNetV2-0E7490?style=for-the-badge" />
+  <img alt="Grad-CAM" src="https://img.shields.io/badge/XAI-Grad--CAM-0E7490?style=for-the-badge" />
+</p>
 
-### [⬇️ Download Windows Installer](https://github.com/farayjtd/cxr-pneumonia-classification/releases/latest)
+### [⬇️ DOWNLOAD APLIKASI WINDOWS](https://github.com/farayjtd/cxr-pneumonia-classification/releases/latest)
 
-**Install once · Run locally · No internet required for analysis**
+[**Panduan Instalasi**](docs/INSTALLATION.md) · [**Cara Menggunakan**](docs/USER_GUIDE.md) · [**Video Demo**](#-video-demo)
 
-<sub>The download link will work after the first GitHub Release is published.</sub>
+<sub>Jalankan langsung di komputer Windows dengan GPU NVIDIA yang kompatibel. Analisis tidak memerlukan koneksi internet.</sub>
 
 </div>
 
-![CXR Pneumonia Comparison Demo — main screen](docs/images/aplikasi-utama.jpg)
-
 ---
 
-## At a glance
+## ✨ Kenalan dengan aplikasinya
 
-- **4 scenarios, 1 input:** view results from S1, S2, S3, and S4 side by side.
-- **Normal / Pneumonia:** a prediction label and model score for each scenario.
-- **Grad-CAM:** visualize the image regions contributing to the Pneumonia logit.
-- **Visual preprocessing:** compare the original image, Resize, and AHS stages.
-- **Built-in examples:** choose from Normal and Pneumonia image samples; you can also select or drag in your own CXR image.
-- **GPU inference:** optimized for compatible NVIDIA CUDA hardware, including an FP16 model in S4.
-- **Offline use:** model inference runs on the computer after installation.
+![Tampilan utama CXR Pneumonia Comparison Demo](docs/images/aplikasi-utama.jpg)
 
-## Application preview
+Pilih satu gambar chest X-ray, jalankan analisis, lalu lihat bagaimana **S1, S2, S3, dan S4** menghasilkan prediksi dan peta perhatian model. Anda bisa memakai gambar sendiri atau memilih contoh **Normal** dan **Pneumonia** yang tersedia di aplikasi.
+
+**Yang bisa dilakukan:**
+
+- **Bandingkan 4 skenario sekaligus** dengan input citra yang sama.
+- **Lihat prediksi Normal/Pneumonia** dan skor untuk kelas yang diprediksi.
+- **Amati Grad-CAM** masing-masing model untuk memahami area yang menjadi perhatian model.
+- **Ikuti alur citra** dari Resize hingga AHS sesuai skenario.
+- **Pilih contoh gambar atau drag-and-drop** citra JPG, PNG, dan WEBP.
+- **Gunakan secara offline** setelah aplikasi terinstal pada komputer dengan GPU NVIDIA CUDA yang didukung.
+
+## 🎬 Video Demo
+
+<div align="center">
+  <a href="docs/video/CXR_Pneumonia_Comparison_Demo_Showcase.mp4">
+    <img src="docs/images/video-preview.jpg" width="920" alt="Cuplikan video showcase CXR Pneumonia Comparison Demo; klik untuk menonton video MP4" />
+  </a>
+  <p><strong>▶ <a href="docs/video/CXR_Pneumonia_Comparison_Demo_Showcase.mp4">Tonton Video Showcase (MP4)</a></strong></p>
+</div>
+
+Video memperlihatkan pemilihan citra, prapemrosesan, prediksi empat skenario, dan perbandingan Grad-CAM menggunakan rekaman aplikasi. Klik gambar atau tautan di atas untuk membuka file video.
+
+## 📸 Application Preview
 
 <table>
   <tr>
-    <td width="50%"><strong>Choose an image</strong><br/><img src="docs/images/pilih-contoh.jpg" alt="Normal/Pneumonia sample picker" /></td>
-    <td width="50%"><strong>Normal result</strong><br/><img src="docs/images/hasil-normal.jpg" alt="Four MobileNetV2 predictions for a Normal X-ray" /></td>
+    <td width="50%" align="center"><strong>Pilih contoh citra</strong><br/><br/><img src="docs/images/pilih-contoh.jpg" alt="Pop-up pilihan contoh Normal dan Pneumonia" /></td>
+    <td width="50%" align="center"><strong>Hasil prediksi Normal</strong><br/><br/><img src="docs/images/hasil-normal.jpg" alt="Hasil Normal pada empat skenario MobileNetV2" /></td>
   </tr>
 </table>
 
-**Pneumonia example — four Grad-CAM comparisons**
+**Hasil Pneumonia dan perbandingan empat Grad-CAM**
 
-![Pneumonia predictions and Grad-CAM](docs/images/hasil-pneumonia-gradcam.jpg)
+![Hasil prediksi Pneumonia dan visualisasi Grad-CAM S1–S4](docs/images/hasil-pneumonia-gradcam.jpg)
 
-*Screenshots are from a working Windows build. Prediction scores depend on the image and model checkpoint; they are not clinical probabilities.*
+<sub>Screenshot berasal dari aplikasi. Skor prediksi bergantung pada citra dan model; bukan tingkat kepastian diagnosis medis.</sub>
 
-## Video showcase
+## 🧠 Empat skenario yang dibandingkan
 
-🎬 **Coming soon.** The edited demo video will be added directly to this README. For now, see the application screenshots above.
-
-## Compare the four scenarios
-
-| Scenario | Method | Model precision used for inference |
+| Skenario | Pendekatan | Presisi saat inferensi |
 | :--- | :--- | :--- |
-| **S1 — Baseline** | Resize 224 × 224 + ImageNet normalization | FP32 |
-| **S2 — Full Preprocessing** | Resize + AHS + ImageNet normalization; augmentation during training | FP32 |
-| **S3 — AMP** | S2 preprocessing with AMP during training | FP32 checkpoint |
-| **S4 — FP16 Conversion** | Separately AMP-trained model with post-training FP16 conversion | FP16 on compatible NVIDIA CUDA |
+| **S1 · Baseline** | Resize 224 × 224 dan normalisasi ImageNet, tanpa AHS | FP32 |
+| **S2 · Full Preprocessing** | Resize, Adaptive Histogram Stretching (AHS), dan normalisasi ImageNet | FP32 |
+| **S3 · AMP** | Prapemrosesan seperti S2; *Automatic Mixed Precision* digunakan selama pelatihan | FP32 |
+| **S4 · FP16 Conversion** | Model dilatih terpisah menggunakan AMP, lalu bobot dikonversi ke FP16 setelah pelatihan | FP16 · CUDA |
 
-AHS stands for *Adaptive Histogram Stretching*. Training-time augmentation is **not** applied randomly to uploaded images during inference. Grad-CAM is computed for the Pneumonia logit.
+Pada pelatihan, skenario S2–S4 juga menggunakan augmentasi data. Augmentasi acak tidak diterapkan pada gambar yang dipilih ketika aplikasi melakukan inferensi. Grad-CAM dihitung terhadap *logit* kelas Pneumonia.
 
-## Get started
+## 📥 Download & Instalasi
 
-1. Go to **[Releases](https://github.com/farayjtd/cxr-pneumonia-classification/releases)** and download `CXR_Pneumonia_Comparison_Demo_Setup.exe` from the latest release.
-2. Install and open **CXR Pneumonia Comparison Demo** from the Windows Start Menu or desktop shortcut.
-3. Click the image area to open the Normal/Pneumonia sample gallery, or drag in your own image (`.jpg`, `.png`, `.webp`, max. 10 MB).
-4. Click **Analisis empat skenario**.
-5. Compare the predictions, scores, and Grad-CAM maps for S1–S4.
+**[Unduh installer terbaru melalui GitHub Releases](https://github.com/farayjtd/cxr-pneumonia-classification/releases/latest)**
 
-For full instructions, see **[Installation](docs/INSTALLATION.md)** and **[User Guide](docs/USER_GUIDE.md)**.
+1. Buka halaman **Releases** melalui tautan di atas.
+2. Pada bagian **Assets**, unduh `CXR_Pneumonia_Comparison_Demo_Setup.exe`.
+3. Jalankan installer Windows, lalu ikuti petunjuk hingga selesai.
+4. Buka **CXR Pneumonia Comparison Demo** dari Start Menu atau shortcut desktop.
 
-## Requirements
+> **Perhatian:** Installer berukuran besar karena menyertakan pustaka PyTorch/CUDA dan model yang diperlukan. Unduh hanya melalui halaman rilis repository ini.
 
-| Component | Requirement |
+### Persyaratan sistem
+
+| Komponen | Keterangan |
 | :--- | :--- |
-| OS | Windows 10/11, 64-bit |
-| GPU | Compatible NVIDIA GPU with CUDA support |
-| GPU driver | NVIDIA driver compatible with the packaged PyTorch CUDA runtime |
-| Memory | Sufficient RAM and VRAM for local model inference; 4 GB VRAM tested on an RTX 3050 Laptop GPU |
-| UI runtime | Microsoft Edge WebView2 Runtime on Windows |
-| Internet | Not needed for image analysis after installation |
+| **Sistem operasi** | Windows 10/11 64-bit |
+| **GPU** | NVIDIA yang kompatibel dengan CUDA dan paket PyTorch yang dibundel |
+| **Driver** | Driver NVIDIA yang mendukung runtime CUDA aplikasi |
+| **Memori GPU** | Diuji pada RTX 3050 Laptop GPU dengan VRAM 4 GB; GPU lain perlu diuji kompatibilitasnya |
+| **Tampilan aplikasi** | Microsoft Edge WebView2 Runtime |
+| **Internet** | Tidak diperlukan untuk analisis setelah instalasi |
 
-**Tested environment:** Windows with NVIDIA GeForce RTX 3050 Laptop GPU; four predictions and Grad-CAM verified on Normal and Pneumonia samples. Other NVIDIA cards depend on CUDA/driver compatibility and should be tested individually.
+## 🚀 Cara Menggunakan
 
-## Project structure
+1. Buka aplikasi dan **klik area pilih gambar**.
+2. Pilih contoh dari tab **Normal** atau **Pneumonia**, atau gunakan file X-ray sendiri melalui pemilih file / drag-and-drop.
+3. Klik **Analisis empat skenario**.
+4. Perhatikan proses Resize dan AHS, lalu bandingkan hasil S1–S4 yang muncul.
+5. Lihat prediksi, skor model, dan visualisasi Grad-CAM pada setiap skenario.
+
+Format gambar: **JPG, PNG, WEBP** dengan ukuran maksimal **10 MB**.
+
+Panduan lengkap: **[Installation](docs/INSTALLATION.md)** · **[User Guide](docs/USER_GUIDE.md)**
+
+## 🧩 Struktur Proyek
 
 ```text
-├── backend/          # FastAPI inference, preprocessing, MobileNetV2, Grad-CAM
-├── desktop/          # Windows launcher, sample gallery, PyInstaller, Inno Setup
-├── frontend/         # HTML/CSS/JavaScript UI reused in the desktop app
-├── scripts/          # Utilities for local tests and inspection
-├── tests/            # Backend tests
+cxr-pneumonia-classification/
+├── backend/                # FastAPI, inferensi MobileNetV2, preprocessing, Grad-CAM
+├── desktop/                # Launcher desktop, galeri contoh, PyInstaller, Inno Setup
+├── frontend/               # UI HTML/CSS/JavaScript yang digunakan aplikasi
+├── scripts/                # Utilitas pemeriksaan dan pengujian
+├── tests/                  # Pengujian backend
 ├── docs/
-│   ├── images/       # Real application screenshots
+│   ├── images/             # Screenshot aplikasi dan cuplikan video
+│   ├── video/              # Video showcase MP4
 │   ├── INSTALLATION.md
 │   ├── USER_GUIDE.md
 │   ├── BUILD.md
@@ -103,15 +128,23 @@ For full instructions, see **[Installation](docs/INSTALLATION.md)** and **[User 
 └── README.md
 ```
 
-**Source repository ≠ installer.** The source code does not include the private/research model checkpoints. A released installer packages the model copies required by the application. The `dist/`, `build/`, `releases/`, environment folders, and standalone `.pth` files are intentionally excluded from Git history.
+Kode sumber tidak menyertakan checkpoint `.pth` secara terpisah. Installer pada **GitHub Releases** menyertakan salinan model yang diperlukan aplikasi. Folder environment Python, hasil build, dan installer tidak disimpan sebagai file Git biasa.
 
-## Documentation
+## 📚 Dokumentasi
 
-- [How to install](docs/INSTALLATION.md)
-- [How to use](docs/USER_GUIDE.md)
-- [Build from source](docs/BUILD.md)
-- [Publish a new release](docs/RELEASE_GUIDE.md)
+- 📖 [Panduan instalasi](docs/INSTALLATION.md)
+- 🧭 [Panduan penggunaan](docs/USER_GUIDE.md)
+- 🛠️ [Build aplikasi dari source](docs/BUILD.md)
+- 📦 [Panduan membuat GitHub Release](docs/RELEASE_GUIDE.md)
 
-## Research and safety notice
+---
 
-This application is an **educational/research demonstration**, not a medical device or a diagnostic service. Predictions and Grad-CAM maps must not be used to diagnose pneumonia or determine clinical treatment. Use only de-identified images and images you have permission to process or distribute.
+<div align="center">
+
+### Dibuat untuk demonstrasi dan penelitian
+
+**CXR Pneumonia Comparison Demo** dirancang untuk membandingkan skenario MobileNetV2 dan memvisualisasikan Grad-CAM pada citra X-ray dada.
+
+<sub>⚠️ Bukan perangkat diagnosis medis. Hasil prediksi dan Grad-CAM tidak boleh dijadikan dasar diagnosis atau tindakan klinis. Gunakan hanya citra yang tidak memuat identitas pasien dan diizinkan untuk digunakan.</sub>
+
+</div>
